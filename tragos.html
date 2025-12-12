@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Bebidas</title>
+    <link rel="stylesheet" href="css/barra.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header_main">
+        <div class="header_title">Control de bebidas</div>
+    </header>
+
+    <!-- BARRA DE BÚSQUEDA (Sticky Top: 0) -->
+    <div class="search_section">
+        <div class="search_input_container">
+            <input type="text" class="search_input" id="input_search" placeholder="Buscar por nombre o número..."
+                inputmode="text">
+        </div>
+    </div>
+
+    <!-- CONTENEDOR APP -->
+    <div class="app_container">
+
+        <!-- MENSAJE SIN RESULTADOS -->
+        <div id="no_results_msg" class="no_results">
+            No se encontraron invitados con ese nombre o número.
+        </div>
+
+        <!-- LISTA DE INVITADOS -->
+        <div class="guest_list" id="list_container">
+            <!-- Las cards se inyectan aquí -->
+        </div>
+
+    </div>
+
+    <!-- FOOTER PAGINA -->
+    <footer class="footer_page">
+        todos los derechos reservados
+    </footer>
+
+
+    <!-- ======================================= -->
+    <!-- MODAL 1: CONFIRMACIÓN / NO DISPONIBLE -->
+    <!-- ======================================= -->
+    <div id="main_modal_overlay" class="modal_overlay">
+        <div id="main_modal_content" class="modal_content">
+            <div id="main_modal_header" class="modal_header"></div>
+            <div class="modal_body">
+                <p id="main_modal_message" class="modal_message"></p>
+                <p id="main_modal_drinks_count" class="modal_drinks_count"></p>
+            </div>
+            <div id="main_modal_actions" class="modal_actions">
+                <!-- Botones se inyectan dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================= -->
+    <!-- MODAL 2: ÉXITO DE ENTREGA -->
+    <!-- ======================================= -->
+    <div id="success_modal_overlay" class="modal_overlay">
+        <div class="modal_content modal_content_success">
+            <div class="modal_header">¡Entrega Exitosa!</div>
+            <div class="modal_body">
+                <p class="modal_message">La bebida ha sido registrada correctamente.</p>
+                <p class="modal_drinks_count modal_drinks_count_success" id="success_modal_new_count">0</p>
+                <p class="modal_message">Bebidas restantes</p>
+            </div>
+            <div class="modal_actions">
+                <button class="modal_button modal_button_accept" onclick="close_success_modal()">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="js/tragos.js"></script>
+
+</body>
+
+</html>

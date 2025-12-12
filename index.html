@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Control de Bebidas Alcohólicas</title>
+
+</head>
+
+<body>
+
+    <header class="control_bebidas__header">
+        <div class="header__container">
+            <h1>control de bebidas<br>alcohólicas</h1>
+        </div>
+    </header>
+
+    <div class="control_bebidas">
+        <main class="control_bebidas__main">
+            <!-- Lista de invitados -->
+            <ul class="control_bebidas__lista" id="lista_invitados" aria-live="polite">
+                <!-- Los items se inyectan via JS aquí -->
+            </ul>
+
+            <!-- Botón principal al final -->
+            <button class="control_bebidas__btn_agregar" id="btn_abrir_agregar" type="button">
+                Agregar invitado
+            </button>
+        </main>
+    </div>
+
+    <footer class="control_bebidas__footer">
+        <h6 class="footer__copy">Todos los derechos reservados.</h6>
+    </footer>
+
+    <!-- Modal Formulario -->
+    <div class="control_bebidas__modal_backdrop" id="modal_form" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="control_bebidas__modal_content">
+            <h2 class="control_bebidas__modal_titulo" id="modal_titulo">Ingresa el nombre</h2>
+            <input type="text" id="input_nombre" class="control_bebidas__input" placeholder="Ej. Juan Pérez"
+                autocomplete="off">
+            <input type="hidden" id="input_id_edicion">
+
+            <div class="control_bebidas__modal_actions">
+                <button class="control_bebidas__btn control_bebidas__btn_cancelar" id="btn_cancelar">Cancelar</button>
+                <button class="control_bebidas__btn control_bebidas__btn_aceptar" id="btn_aceptar">Aceptar</button>
+            </div>
+
+            <button class="control_bebidas__btn control_bebidas__btn_eliminar" id="btn_eliminar" style="display: none;">
+                Eliminar Invitado
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="control_bebidas__toast" id="toast">Agregado exitosamente</div>
+
+
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

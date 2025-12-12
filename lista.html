@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/lista.css">
+    <title>Barra de Bebidas</title>
+
+</head>
+
+<body>
+
+    <!-- HEADER SEMÁNTICO -->
+    <header class="barra_de_bebidas__header">
+        <h1 class="barra_de_bebidas__titulo">Barra de Bebidas</h1>
+    </header>
+
+    <!-- MAIN SEMÁNTICO -->
+    <main class="barra_de_bebidas__main">
+
+        <!-- SECCIÓN DE BÚSQUEDA -->
+        <div class="buscador__contenedor">
+            <input type="text" id="input_busqueda" class="buscador__input" placeholder="Buscar invitado..."
+                aria-label="Buscar invitado">
+        </div>
+
+        <!-- LISTA DE INVITADOS -->
+        <ul class="lista__contenedor" id="lista_invitados" role="list">
+            <!-- Los elementos se generarán con JS por seguridad y limpieza -->
+        </ul>
+
+        <p id="mensaje_sin_resultados" class="lista__mensaje_vacio">
+            No se encontraron invitados con ese nombre.
+        </p>
+    </main>
+
+    <!-- FOOTER SEMÁNTICO -->
+    <footer class="barra_de_bebidas__footer">
+        <p class="footer__texto">Todos los derechos reservados</p>
+    </footer>
+
+
+    <script src="js/lista.js"></script>
+</body>
+
+</html>

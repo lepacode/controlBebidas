@@ -1,0 +1,356 @@
+ /* RESET Y ESTILOS BASE */
+ * {
+     box-sizing: border-box;
+     margin: 0;
+     padding: 0;
+ }
+
+ body {
+     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+     background-color: #f0f4f8;
+     /* Gris muy claro azulado */
+     color: #334e68;
+     /* Gris oscuro azulado para texto */
+     display: flex;
+     flex-direction: column;
+     min-height: 100vh;
+     overflow-x: hidden;
+     /* Evita scroll horizontal en mobile */
+ }
+
+ /* METODOLOGÍA BEM ESTRICTA (SOLO GUIONES BAJOS) */
+
+ /* HEADER */
+ .header_main {
+     background-color: #0077b6;
+     /* Azul fuerte */
+     color: #ffffff;
+     padding: 15px 20px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+     z-index: 100;
+ }
+
+ .header_title {
+     font-size: 1.2rem;
+     font-weight: 700;
+     text-transform: uppercase;
+     letter-spacing: 1px;
+ }
+
+ /* BARRA DE BÚSQUEDA (Sticky Top: 0) */
+ .search_section {
+     background-color: #ff9f1c;
+     /* Naranja vibrante para resaltar */
+     padding: 15px 20px;
+     position: sticky;
+     top: 0;
+     z-index: 90;
+     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+ }
+
+ .search_input_container {
+     max-width: 600px;
+     margin: 0 auto;
+     width: 100%;
+ }
+
+ .search_input {
+     width: 100%;
+     padding: 12px 20px;
+     border-radius: 50px;
+     border: none;
+     background-color: #ffffff;
+     font-size: 1rem;
+     color: #102a43;
+     font-weight: 500;
+     box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+     outline: none;
+ }
+
+ .search_input::placeholder {
+     color: #829ab1;
+ }
+
+ .search_input:focus {
+     box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+ }
+
+ /* CONTENEDOR PRINCIPAL */
+ .app_container {
+     max-width: 640px;
+     margin: 0 auto;
+     width: 100%;
+     padding: 20px;
+     flex: 1;
+ }
+
+ /* LISTA DE TARJETAS */
+ .guest_list {
+     display: flex;
+     flex-direction: column;
+     gap: 15px;
+ }
+
+ /* TARJETA INDIVIDUAL */
+ .card_item {
+     background-color: #ffffff;
+     border-radius: 12px;
+     padding: 20px;
+     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+     border-left: 6px solid #00b4d8;
+     display: flex;
+     flex-direction: column;
+     /* Se actualiza transition para incluir colores, sombras y bordes */
+     transition: transform 0.2s ease, background-color 0.5s ease, box-shadow 0.5s ease, border 0.5s ease;
+     cursor: pointer;
+     /* Indica interactividad */
+ }
+
+ .card_item:active {
+     transform: scale(0.98);
+ }
+
+ /* NUEVO: ESTILO PARA RESALTAR TEMPORALMENTE después del scroll */
+ .card_item_highlight {
+     background-color: #e8f9fa !important;
+     /* Un color muy claro, casi blanco-celeste */
+     border: 3px solid #00b4d8 !important;
+     /* Borde más visible */
+     box-shadow: 0 0 15px rgba(0, 180, 216, 0.6) !important;
+     /* Sombra brillante */
+     border-left: 6px solid #00b4d8;
+     /* Mantener la barra izquierda */
+ }
+
+ /* Contenido principal de la tarjeta */
+ .card_main_content {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     margin-bottom: 15px;
+ }
+
+ .card_name {
+     font-size: 1.2rem;
+     font-weight: 700;
+     color: #102a43;
+     /* Estilo para que parezca un link clickeable */
+     text-decoration: underline;
+     text-decoration-color: #00b4d8;
+     text-underline-offset: 3px;
+ }
+
+ .card_info_right {
+     text-align: right;
+     display: flex;
+     flex-direction: column;
+     align-items: flex-end;
+ }
+
+ .card_label_number {
+     font-size: 0.6rem;
+     text-transform: uppercase;
+     color: #829ab1;
+     margin-bottom: 2px;
+     font-weight: 700;
+     letter-spacing: 0.5px;
+ }
+
+ .card_number_value {
+     font-size: 1.6rem;
+     font-weight: 800;
+     color: #0077b6;
+ }
+
+ /* FOOTER DE LA TARJETA */
+ .card_footer {
+     border-top: 1px solid #f0f4f8;
+     padding-top: 12px;
+     font-size: 0.85rem;
+     color: #627d98;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+ }
+
+ .card_drinks_text {
+     font-weight: 500;
+ }
+
+ /* Indicador visual de bebidas */
+ .card_drinks_indicator {
+     display: flex;
+     gap: 6px;
+ }
+
+ .drink_circle {
+     width: 12px;
+     height: 12px;
+     border-radius: 50%;
+     background-color: #dae1e7;
+     /* Gris (vacío) */
+     border: 1px solid #bcccdc;
+ }
+
+ .drink_circle_active {
+     background-color: #00b4d8;
+     /* Celeste (lleno) */
+     border-color: #0096c7;
+     box-shadow: 0 0 4px rgba(0, 180, 216, 0.4);
+ }
+
+ /* FOOTER DE PAGINA */
+ .footer_page {
+     text-align: center;
+     padding: 20px;
+     font-size: 0.8rem;
+     color: #829ab1;
+     background-color: #e6eef4;
+     margin-top: auto;
+ }
+
+ /* ESTADO VACÍO (NO RESULTS) */
+ .no_results {
+     text-align: center;
+     padding: 40px 20px;
+     color: #829ab1;
+     font-style: italic;
+     display: none;
+ }
+
+ /* ======================================= */
+ /* MODALES (LIGHTBOX) BEM */
+ /* ======================================= */
+
+ .modal_overlay {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background-color: rgba(0, 0, 0, 0.6);
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     z-index: 200;
+     opacity: 0;
+     visibility: hidden;
+     transition: visibility 0.3s, opacity 0.3s;
+ }
+
+ .modal_overlay_active {
+     opacity: 1;
+     visibility: visible;
+ }
+
+ .modal_content {
+     background-color: #ffffff;
+     border-radius: 12px;
+     padding: 30px 20px;
+     max-width: 350px;
+     width: 90%;
+     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+     /* Animación de entrada */
+     transform: scale(0.8);
+     transition: transform 0.3s ease-out;
+ }
+
+ .modal_overlay_active .modal_content {
+     transform: scale(1);
+ }
+
+ .modal_header {
+     font-size: 1.4rem;
+     font-weight: 700;
+     margin-bottom: 10px;
+     text-align: center;
+     color: #102a43;
+ }
+
+ .modal_body {
+     text-align: center;
+     margin-bottom: 25px;
+ }
+
+ .modal_message {
+     font-size: 1rem;
+     color: #486581;
+     margin-bottom: 5px;
+ }
+
+ .modal_drinks_count {
+     font-size: 1.8rem;
+     font-weight: 900;
+     color: #0077b6;
+     /* Azul para conteo disponible */
+ }
+
+ /* MODIFICADOR para estado de NO DISPONIBLE (tonos rojos) */
+ .modal_content_unavailable {
+     border: 3px solid #e74c3c;
+ }
+
+ .modal_drinks_count_unavailable {
+     color: #e74c3c;
+     /* Rojo para no disponible */
+ }
+
+ /* MODIFICADOR para estado de ÉXITO (tonos verdes) */
+ .modal_content_success {
+     border: 3px solid #27ae60;
+ }
+
+ .modal_drinks_count_success {
+     color: #27ae60;
+ }
+
+
+ /* BOTONES DEL MODAL */
+ .modal_actions {
+     display: flex;
+     gap: 10px;
+     justify-content: center;
+ }
+
+ .modal_button {
+     padding: 10px 20px;
+     border: none;
+     border-radius: 8px;
+     cursor: pointer;
+     font-weight: 600;
+     transition: background-color 0.2s;
+     flex-grow: 1;
+ }
+
+ .modal_button_cancel {
+     background-color: #dae1e7;
+     /* Gris */
+     color: #486581;
+ }
+
+ .modal_button_cancel:hover {
+     background-color: #bcccdc;
+ }
+
+ .modal_button_accept {
+     background-color: #27ae60;
+     /* Verde */
+     color: #ffffff;
+ }
+
+ .modal_button_accept:hover {
+     background-color: #2ecc71;
+ }
+
+ .modal_button_error {
+     background-color: #e74c3c;
+     /* Rojo para error */
+     color: #ffffff;
+ }
+
+ .modal_button_error:hover {
+     background-color: #c0392b;
+ }
